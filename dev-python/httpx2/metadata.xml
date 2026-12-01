@@ -5,4 +5,7 @@
     <email>tabascoz@gmail.com</email>
     <name>Fernando Cunha</name>
 </maintainer>
+<use>
+<flag name="cli">Enable the `httpx2` command-line interface; pulls dev-python/click, dev-python/pygments for syntax highlighting and dev-python/rich (10 or newer, below 16) for terminal layout.</flag>
+</use>
 </pkgmetadata>
