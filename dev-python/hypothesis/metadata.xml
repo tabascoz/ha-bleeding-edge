@@ -5,4 +5,7 @@
     <email>tabascoz@gmail.com</email>
     <name>Fernando Cunha</name>
 </maintainer>
+<use>
+<flag name="cli">Enable the `hypothesis write` command-line interface; pulls dev-python/click for argument handling and dev-python/black for the generated-code formatting, both via python_gen_cond_dep over CLI_COMPAT.</flag>
+</use>
 </pkgmetadata>
