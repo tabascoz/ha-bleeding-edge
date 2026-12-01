@@ -968,7 +968,7 @@ RDEPEND="${RDEPEND}
 	romy? ( ~dev-python/romy-0.0.10[${PYTHON_USEDEP}] )
 	roomba? ( ~dev-python/roombapy-2.0.2[${PYTHON_USEDEP}] )
 	roon? ( ~dev-python/roonapi-0.1.6[${PYTHON_USEDEP}] )
-	route53? ( ~dev-python/boto3-1.43.118[${PYTHON_USEDEP}] )
+	route53? ( ~dev-python/boto3-1.44.13[${PYTHON_USEDEP}] )
 	route_b_smart_meter? ( ~dev-python/momonga-0.7.0[${PYTHON_USEDEP}] )
 	rova? ( ~dev-python/rova-0.4.1[${PYTHON_USEDEP}] )
 	rpi_power? ( ~dev-python/rpi-bad-power-0.1.0[${PYTHON_USEDEP}] )
@@ -1307,7 +1307,7 @@ BDEPEND="${RDEPEND}
 		dev-python/pydantic[${PYTHON_USEDEP}]
 		~dev-python/pylint-per-file-ignores-3.2.1[${PYTHON_USEDEP}]
 		~dev-python/pylint-4.1.3[${PYTHON_USEDEP}]
-		~dev-python/pytest-asyncio-1.4.0[${PYTHON_USEDEP}]
+		~dev-python/pytest-asyncio-1.5.0[${PYTHON_USEDEP}]
 		~dev-python/pytest-cov-7.1.0[${PYTHON_USEDEP}]
 		~dev-python/pytest-freezer-0.4.9[${PYTHON_USEDEP}]
 		~dev-python/pytest-github-actions-annotate-failures-0.4.2[${PYTHON_USEDEP}]
