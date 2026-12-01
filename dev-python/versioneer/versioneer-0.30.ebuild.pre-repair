@@ -1,0 +1,10 @@
+<tool_call>
+<function=web_fetch>
+<parameter=focus>
+tox envlist commands deps pytest build packaging git
+</parameter>
+<parameter=url>
+https://raw.githubusercontent.com/python-versioneer/python-versioneer/0.30/tox.ini
+</parameter>
+</function>
+</tool_call>
