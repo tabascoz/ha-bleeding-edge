@@ -4,4 +4,9 @@
 		<remote-id type="github">miguelgrinberg/python-socketio</remote-id>
 		<remote-id type="pypi">python-socketio</remote-id>
 	</upstream>
+	<use>
+		<flag name="asyncio-client">Upstream's asyncio-client PEP 508 extra (needs aiohttp); this ebuild takes no dependency on it</flag>
+		<flag name="client">Upstream's client PEP 508 extra (needs requests, websocket-client); this ebuild depends on both unconditionally</flag>
+		<flag name="test">Enable testing dependencies and test runners</flag>
+	</use>
 </pkgmetadata>
