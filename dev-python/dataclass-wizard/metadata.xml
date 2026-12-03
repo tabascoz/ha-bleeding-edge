@@ -1,6 +1,15 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><upstream>
+	<maintainer type="project">
+		<email>tabascoz@gmail.com</email>
+		<name>Fernando Cunha</name>
+	</maintainer>
+	<maintainer type="person">
+		<email>pentoo@gyiwr.tf</email>
+		<name>rick</name>
+	</maintainer>
+	<upstream>
 		<remote-id type="github">rnag/dataclass-wizard</remote-id>
 		<remote-id type="pypi">dataclass-wizard</remote-id>
 	</upstream>
