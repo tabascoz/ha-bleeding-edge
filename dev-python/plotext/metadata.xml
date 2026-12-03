@@ -1,12 +1,16 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-<maintainer type="project">
-    <email>tabascoz@gmail.com</email>
-    <name>Fernando Cunha</name>
-</maintainer>
-  <use>
-    <flag name="image">Pull dev-python/pillow-8.4 for image support</flag>
-    <flag name="video">Pull dev-python/pillow-8.4, dev-python/ffpyplayer-4.3.5, dev-python/yt-dlp-2024.1.1 for video support</flag>
-  </use>
+	<maintainer type="project">
+		<email>tabascoz@gmail.com</email>
+		<name>Fernando Cunha</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">piccolomo/plotext</remote-id>
+		<remote-id type="pypi">plotext</remote-id>
+	</upstream>
+	<use>
+		<flag name="image">Pull dev-python/pillow-8.4 for image support</flag>
+		<flag name="video">Pull dev-python/pillow-8.4, dev-python/ffpyplayer-4.3.5, dev-python/yt-dlp-2024.1.1 for video support</flag>
+	</use>
 </pkgmetadata>
