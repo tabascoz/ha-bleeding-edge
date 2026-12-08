@@ -1,11 +1,14 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<?xml version='1.0' encoding='utf-8'?>
 <pkgmetadata>
-<maintainer type="project">
-    <email>tabascoz@gmail.com</email>
-    <name>Fernando Cunha</name>
-</maintainer>
-  <use>
+	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><maintainer type="person">
+		<email>falbrechtskirchinger@gmail.com</email>
+		<name>Florian Albrechtskirchinger</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="pypi">aiomisc</remote-id>
+		<remote-id type="github">aiokitchen/aiomisc</remote-id>
+	</upstream>
+<use>
     <flag name="aiohttp">Pull dev-python/aiohttp for the aiohttp integration</flag>
     <flag name="asgi">Pull dev-python/aiohttp-asgi for ASGI support</flag>
     <flag name="carbon">Pull dev-python/aiocarbon for Carbon metrics</flag>
