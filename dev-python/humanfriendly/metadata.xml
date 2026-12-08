@@ -1,15 +1,12 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<?xml version='1.0' encoding='utf-8'?>
 <pkgmetadata>
-  <maintainer type="project">
-    <email>tabascoz@gmail.com</email>
-    <name>Fernando Cunha</name>
-  </maintainer>
-  <upstream>
-    <remote-id type="pypi">humanfriendly</remote-id>
-    <maintainer status="active">
-      <name>Peter Odding</name>
-      <email>peter@peterodding.com</email>
-    </maintainer>
-  </upstream>
+	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><maintainer type="project">
+		<email>python@gentoo.org</email>
+		<name>Python</name>
+	</maintainer>
+	<stabilize-allarches />
+	<upstream>
+		<remote-id type="pypi">humanfriendly</remote-id>
+		<remote-id type="github">xolox/python-humanfriendly</remote-id>
+	</upstream>
 </pkgmetadata>
