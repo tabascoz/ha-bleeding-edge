@@ -29,6 +29,14 @@ RDEPEND="
 python_install() {
 	distutils-r1_python_install
 
-	rm -f -- "${ED}$(python_get_sitedir)/meteorjson_orjson_startup.start" ||
+	# Searched under ${ED} rather than built as "${ED}$(python_get_sitedir)/...":
+	# pkgcheck's DoublePrefixInPath rejects that concatenation (both sides can carry
+	# EPREFIX), and a plain `rm -f` on a path that stops resolving is silent. Asserting
+	# afterwards means a convention change fails here instead of letting the stray file
+	# come back and die in the eclass check with no clue.
+	find "${ED}" -name meteorjson_orjson_startup.start -delete ||
 		die "could not remove the inert .start marker"
+	local survived
+	survived=$(find "${ED}" -name meteorjson_orjson_startup.start -print -quit)
+	[[ -z ${survived} ]] || die ".start marker survived at ${survived}"
 }
