@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_14 )
+PYTHON_COMPAT=( python3_{12..14} )
 
 inherit distutils-r1
 
@@ -29,6 +29,11 @@ RDEPEND="
 	>=dev-python/tomli-w-1[${PYTHON_USEDEP}]
 	<dev-python/tomli-w-2[${PYTHON_USEDEP}]
 "
+
+BDEPEND="
+	test? (
+		>=dev-python/pytest-mock-3.6.1[${PYTHON_USEDEP}]
+	)"
 
 EPYTEST_PLUGINS=( pytest-mock )
 distutils_enable_tests pytest
