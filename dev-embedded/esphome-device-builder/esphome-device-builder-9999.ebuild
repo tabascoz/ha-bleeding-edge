@@ -45,6 +45,11 @@ LICENSE="Apache-2.0"
 IUSE="+systemd test "
 RESTRICT="!test? ( test )"
 
+# Live efile kept in step with esphome-device-builder-1.28.2: dev-python/orjson is
+# masked in ::gentoo (CVE-2026-111182, -111186, -111189, -120506, no fixed
+# release), meteorjson is the patched fork and meteorjson-orjson installs the .pth
+# that redirects imports of orjson to it. Comment stays outside the dep string —
+# a # line inside it makes portage reject the ebuild with "Invalid atom (#)".
 DEPEND="$(python_gen_cond_dep '
         ~dev-embedded/esphome-device-builder-frontend-0.1.168[${PYTHON_USEDEP}]
         >=dev-python/cryptography-48.0.0[${PYTHON_USEDEP}]
@@ -53,7 +58,8 @@ DEPEND="$(python_gen_cond_dep '
 	>=dev-python/colorlog-6.8.0[${PYTHON_USEDEP}]
 	>=dev-python/fnv-hash-fast-1.0.0[${PYTHON_USEDEP}]
 	>=dev-python/ifaddr-0.2.0[${PYTHON_USEDEP}]
-	>=dev-python/orjson-3.9.0[${PYTHON_USEDEP}]
+	>=dev-python/meteorjson-3.13.0[${PYTHON_USEDEP}]
+	>=dev-python/meteorjson-orjson-0.1.0[${PYTHON_USEDEP}]
 	>=dev-python/pyyaml-6.0.0[${PYTHON_USEDEP}]
 	~dev-python/ruamel-yaml-0.19.1[${PYTHON_USEDEP}]
 	>=dev-python/voluptuous-0.13.1[${PYTHON_USEDEP}]
