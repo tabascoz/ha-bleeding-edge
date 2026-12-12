@@ -8,7 +8,7 @@ DISTUTILS_SINGLE_IMPL=1
 PYPI_NO_NORMALIZE=1
 PYTHON_COMPAT=( python3_{12..14} )
 
-inherit distutils-r1 systemd
+inherit distutils-r1 systemd python-single-r1
 
 DESCRIPTION="ESPHome device builder backend"
 
@@ -33,6 +33,12 @@ LICENSE="Apache-2.0"
 
 IUSE="+systemd test "
 RESTRICT="!test? ( test )"
+
+
+PDEPEND="$(python_gen_cond_dep '
+    >=dev-embedded/esphome-2026.11.0[${PYTHON_SINGLE_USEDEP}]
+')"
+
 
 DEPEND="$(python_gen_cond_dep '
         ~dev-embedded/esphome-device-builder-frontend-0.1.387[${PYTHON_USEDEP}]
