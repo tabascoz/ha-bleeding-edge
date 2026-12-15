@@ -27,6 +27,65 @@ To keep this overlay functional, a **patch is applied** in the newer 2026.11* eb
 - The unsupported state was a decision HA dev took in 2025. At the time it was not clear that the goal would be to prevent non-supported installations from running. 
 - Always keep backups of your configuration before updating.
 
+## Update #3 2026-12 — `dev-python/orjson` is gone from this overlay
+
+**⚠️ If you maintain your own venvs or ebuilds against this overlay, read this.**
+
+`dev-python/orjson` carries four advisories published in December 2026 — CVE-2026-111182,
+CVE-2026-111186, CVE-2026-111189 and CVE-2026-120506 — and **none of them is fixed in any
+upstream release**: every one extends to 3.13.0, which is the newest version orjson has ever
+published (Gentoo bug 988247). Gentoo has therefore masked `dev-python/orjson` *and its reverse
+dependencies*, with removal scheduled for **2027-01-09**.
+
+There is nothing to bump to, so this overlay stopped trying. I am now following the approach
+Home Assistant core itself adopted
+([home-assistant/core#197772](https://github.com/home-assistant/core/pull/197772)): replace the
+library with [meteorjson](https://github.com/trailofbits/meteorjson), the Trail of Bits fork that
+fixes these bugs, and keep pushing each package towards whatever its own upstream publishes —
+either dropping the dependency or switching to meteorjson — as those releases land.
+
+**What this means in practice, in two tiers:**
+
+1. **Where upstream already acted, the package was updated.** A number of integration libraries
+   now ship releases that removed orjson on their own; some switched to meteorjson, others to the
+   stdlib `json` module, and one or two demoted it to an optional extra. Those are ordinary version
+   bumps and are preferred over anything I could do by hand.
+2. **Where upstream has not acted yet, the substitution is applied here.** Roughly sixty packages
+   received an `-r1` revision that replaces `dev-python/orjson` with `dev-python/meteorjson` plus
+   `dev-python/meteorjson-orjson`, the small compatibility shim that redirects every
+   `import orjson` to meteorjson — including the imports inside dependencies that nobody has
+   touched. The upstream package version is unchanged, which is exactly why these carry a revision
+   instead of a bump: it is my decision, not an upstream release. meteorjson is a drop-in fork that
+   keeps the orjson 3.13.0 API guarantee, so this should not bring problems, and it is the same move
+   upstream projects such as `esphome-device-builder` have made themselves.
+
+**Verified rather than assumed:** no ebuild in this repository requires `dev-python/orjson` in its
+newest version; a from-scratch dependency resolve of `app-misc/homeassistant-full-2026.12.2-r3`
+(675 packages) pulls **zero** orjson and does pull meteorjson and the shim; and every installed
+module of the affected packages imports correctly with the original orjson **physically removed**
+from the system, resolving to meteorjson.
+
+**Things you should know:**
+
+- **Keywording.** meteorjson is a Rust extension keyworded `~amd64 ~arm64` in Gentoo, so the
+  affected packages can no longer be stable on `amd64`/`arm64`, and `arm`/`x86` support is dropped
+  for them until meteorjson gains those architectures. On `~amd64` installs nothing changes.
+- **Inside existing installs, wheel metadata still says `orjson`.** Ebuild dependencies cannot
+  rewrite bytes inside a built wheel, so if you create venvs with `pip`/`uv` from
+  `requirements.txt` you can still pull the real, vulnerable orjson back in. The fork documents the
+  fix for this: `pip install "meteorjson[orjson]"`, and for uv a
+  `[tool.uv] exclude-dependencies = ["orjson"]` entry in your project.
+- **Older ebuilds in this repo still name orjson.** They are kept on purpose because older
+  `homeassistant-full` versions pin them exactly; they will be cleaned up progressively.
+- **This is a stopgap with an end date.** meteorjson is explicitly a temporary fork, maintained
+  only until **2027-05-31**, and its own metadata still says *Alpha*. The long-term correct outcome
+  is that every one of these libraries drops the dependency or stdlib-ises it; I would rather move
+  packages onto their upstreams' own fixes than keep substituting here, and I will switch each one
+  over the moment such a release exists.
+
+If an update suddenly reports an unsatisfiable `dev-python/orjson` dependency, that is a package
+whose substitution has not landed yet — please open an issue and I will handle it.
+
 ## Important Notes
 
 - **Bleeding-edge means unstable**. These versions may introduce bugs, breaking changes, incomplete features, or dependency conflicts.
