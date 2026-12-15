@@ -4,24 +4,30 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
-inherit distutils-r1
+PYPI_VERIFY_REPO="https://github.com/mosquito/aiofile"
+
+inherit distutils-r1 pypi
 
 DESCRIPTION="Asynchronous file operations"
 HOMEPAGE="
 	https://github.com/mosquito/aiofile
 	https://pypi.org/project/aiofile/
 "
-SRC_URI="https://github.com/mosquito/${PN}/archive/${PV}.tar.gz -> ${P}.gh.tar.gz"
 
 LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64"
 
 RDEPEND="
-	~dev-python/caio-0.12.2[${PYTHON_USEDEP}]
+	>=dev-python/caio-0.12.0[${PYTHON_USEDEP}]
+	<dev-python/caio-0.13.0[${PYTHON_USEDEP}]
 "
+BDEPEND="test? (
+	dev-python/aiomisc-pytest[${PYTHON_USEDEP}]
+	dev-python/markdown-pytest[${PYTHON_USEDEP}]
+)"
 
-EPYTEST_PLUGINS=( aiomisc-pytest )
+EPYTEST_PLUGINS=()
 distutils_enable_tests pytest
