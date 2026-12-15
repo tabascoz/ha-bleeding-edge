@@ -41,7 +41,7 @@ RDEPEND="$(python_gen_cond_dep '
 	acct-group/esphome
 	acct-user/esphome
 	~dev-embedded/esphome-dashboard-20260425.0[${PYTHON_USEDEP}]
-	~dev-python/tornado-6.5.5[${PYTHON_USEDEP}]
+	>=dev-python/tornado-6.5.5[${PYTHON_USEDEP}]
         ~dev-python/icmplib-3.0.4[${PYTHON_USEDEP}]
     )
     esphome-device-builder? (
