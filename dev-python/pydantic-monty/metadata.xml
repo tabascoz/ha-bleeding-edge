@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<longdescription lang="en">
+		Python bindings for Monty, a sandboxed and snapshotable Python
+		interpreter written in Rust. Used by app-misc/ha-mcp for its
+		code-mode/sandbox tool. Built from the released sdist with maturin,
+		and compiled offline against the vendored crate set this package
+		ships in files/; see the comment in the ebuild for why the crates
+		are vendored.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">pydantic/monty</remote-id>
+		<remote-id type="pypi">pydantic-monty</remote-id>
+	</upstream>
+</pkgmetadata>
