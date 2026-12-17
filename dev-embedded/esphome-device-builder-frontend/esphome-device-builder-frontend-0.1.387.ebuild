@@ -32,7 +32,7 @@ SLOT="0"
 
 IUSE="+systemd"
 
-RDEPEND=""
+RDEPEND="acct-user/esphome"
 
 BDEPEND="
     dev-python/hatchling[${PYTHON_USEDEP}]
