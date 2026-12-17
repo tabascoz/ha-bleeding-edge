@@ -1,4 +1,4 @@
-#/bin/bash
+#!/bin/bash
 if [ "$1" != "" ]; then
 	pkg="$( pwd | rev | cut -d/ -f1-2 | rev )-$1"
 else
@@ -9,11 +9,11 @@ else
 fi
 rm /etc/portage/package.use/zzzzz_tmp.use
 touch /etc/portage/package.use/zzzzz_tmp.use
-#all but "github test systemd"
+#all but "systemd test bme680 russound_rnet russound zeversolar"
 MYUSE=""
 for u in `cat $( echo $pkg | cut -d/ -f2 ).ebuild | grep IUSE= | cut -d\" -f2`; do
 	u=${u/+/}
-	if [ \( "$u" != "systemd" \) -a \( "$u" != "test" \) -a \( "$u" != "bme680" \) -a \( "%u" != "russound_rnet" \) -a \( "%u" != "russound" \) -a \( "%u" != "zeversolar" \) ]; then
+	if [ \( "$u" != "systemd" \) -a \( "$u" != "test" \) -a \( "$u" != "bme680" \) -a \( "$u" != "russound_rnet" \) -a \( "$u" != "russound" \) -a \( "$u" != "zeversolar" \) ]; then
 		MYUSE="$MYUSE$u "
 	fi
 done
