@@ -35,6 +35,8 @@ jobs:
           - app-misc/homeassistant-full
           - dev-embedded/esphome
           - dev-util/goose-desktop-bin
+          - app-misc/node-red
+          - dev-embedded/esphome-device-builder-frontend
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
