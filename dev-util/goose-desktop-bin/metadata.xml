@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+  <maintainer type="project">
+    <email>tabascoz@gmail.com</email>
+    <name>Fernando Cunha</name>
+  </maintainer>
+  <upstream>
+    <remote-id type="github">aaif-goose/goose</remote-id>
+    <bugs-to>https://github.com/aaif-goose/goose/issues</bugs-to>
+  </upstream>
+  <longdescription lang="en">
+Goose is an open source, extensible AI agent that installs, executes, edits and
+tests code with any LLM. This package is its desktop front end: an Electron/React
+GUI that drives the goose CLI over an ACP server.
+
+Upstream builds that GUI with Electron Forge and publishes the Linux result only
+as prebuilt .deb/.rpm images, so this ebuild installs upstream's payload instead
+of rebuilding it: nothing is compiled, the payload's own /usr tree is kept as
+upstream laid it out, and upstream's desktop entry (including its goose: URI
+handler, used by provider sign-in flows through a browser) ships with it. The
+app is self-contained: it bundles the goose CLI, its own Chromium/Vulkan
+libraries and a node/npx/uvx launcher set, so no separate CLI package is
+required to use it.
+  </longdescription>
+  <use>
+    <flag name="vulkan">
+Install upstream's -vulkan desktop payload instead of the standard one.  The two
+differ only in the inference backend of the goose CLI the app bundles: the
+-vulkan build runs it on a Vulkan backend rather than the CPU, so it needs a
+Vulkan-capable GPU and <pkg>media-libs/vulkan-loader</pkg> at runtime.
+    </flag>
+  </use>
+</pkgmetadata>
