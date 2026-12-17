@@ -1,0 +1,81 @@
+name: emerge-deps
+
+# Dependency-RESOLUTION check (emerge -pv): proves the ebuild graph still
+# resolves with current gentoo master — no builds, no installs.
+# Pattern stolen (adapted) from xavierforestier/HomeAssistantRepository CI.yml:
+# autounmask arsenal + "[ebuild N]" assertion + ::group:: log folding.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 5 * * *' # Daily, off-peak (pkgcheck runs at 13:35 UTC)
+  push:
+    paths:
+      - '**/*.ebuild'
+      - 'profiles/**'
+      - 'eclass/**'
+      - 'metadata/**'
+      - '.github/workflows/emerge-deps.yml'
+
+concurrency:
+  group: emerge-deps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deps:
+    name: dep resolution (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/antonfischl1980/gentoo-ci:main
+      options: --privileged
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - app-misc/homeassistant-full
+          - dev-embedded/esphome
+          - dev-util/goose-desktop-bin
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup overlay + masters
+        run: |
+          git config --global --add safe.directory '*' || true
+          # refresh the gentoo master if the image ships it as a git checkout
+          if [ -d /var/db/repos/gentoo/.git ]; then
+            git -C /var/db/repos/gentoo pull --ff-only || true
+          else
+            emerge --sync || true
+          fi
+          # register this overlay
+          mkdir -p /etc/portage/repos.conf
+          printf '[ha-bleeding-edge]\nlocation = %s\n' "$(pwd -P)" > /etc/portage/repos.conf/ha-bleeding-edge.conf
+          echo '--- repos.conf ---'
+          cat /etc/portage/repos.conf/*.conf
+
+      - name: emerge -pv dependency resolution
+        env:
+          TARGET: ${{ matrix.target }}
+          ACCEPT_KEYWORDS: ~amd64
+          ACCEPT_LICENSE: '*'
+        run: |
+          emerge -pv --verbose-conflicts --deep --with-bdeps=y --newuse --backtrack=300 \
+            --autounmask=y --autounmask-continue=y --autounmask-write=y --autounmask-license=y \
+            --autounmask-backtrack=y --autounmask-use=y --autounmask-keep-masks=n \
+            --autounmask-keep-keywords=n \
+            "${TARGET}" >/tmp/out 2>/tmp/err || true
+          echo "::group::emerge stdout"
+          cat /tmp/out
+          echo "::endgroup::"
+          if [ -s /tmp/err ]; then
+            echo "::group::emerge stderr"
+            cat /tmp/err
+            echo "::endgroup::"
+            echo "::warning::emerge ${TARGET} raised stderr output"
+          fi
+          if ! grep -q "\[ebuild  N     \] ${TARGET}-" /tmp/out; then
+            echo "::error::emerge -pv ${TARGET} did not resolve to a new ebuild"
+            exit 1
+          fi
+          echo "::notice::dependency resolution OK for ${TARGET}"
