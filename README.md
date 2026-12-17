@@ -5,6 +5,9 @@ https://www.home-assistant.io/ https://github.com/home-assistant/home-assistant
 
 [![OS](https://img.shields.io/badge/OS-Gentoo%20Linux-blue)](https://www.gentoo.org/)
 [![weekly commits](https://img.shields.io/github/commit-activity/w/tabascoz/ha-bleeding-edge)](https://github.com/tabascoz/ha-bleeding-edge/commits/)
+[![pkgcheck](https://github.com/tabascoz/ha-bleeding-edge/actions/workflows/pkgcheck.yml/badge.svg)](https://github.com/tabascoz/ha-bleeding-edge/actions/workflows/pkgcheck.yml)
+[![shellcheck](https://github.com/tabascoz/ha-bleeding-edge/actions/workflows/shellcheck.yml/badge.svg)](https://github.com/tabascoz/ha-bleeding-edge/actions/workflows/shellcheck.yml)
+[![emerge-deps](https://github.com/tabascoz/ha-bleeding-edge/actions/workflows/emerge-deps.yml/badge.svg)](https://github.com/tabascoz/ha-bleeding-edge/actions/workflows/emerge-deps.yml)
 
 
 This repository is based on the work of the excellent [HomeAssistantRepository](https://git.edevau.net/onkelbeh/HomeAssistantRepository) by onkelbeh.
