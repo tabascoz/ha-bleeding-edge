@@ -1,0 +1,1 @@
+net-misc/yt-dlp:deno - Enable Deno JavaScript runtime, needed for proper YouTube support out of the box
