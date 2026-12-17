@@ -10,4 +10,7 @@
     <remote-id type="github">yt-dlp/yt-dlp#readme</remote-id>
     <remote-id type="github">yt-dlp/yt-dlp</remote-id>
   </upstream>
+  <use>
+    <flag name="deno">Enable Deno JavaScript runtime, needed for proper YouTube support out of the box</flag>
+  </use>
 </pkgmetadata>
