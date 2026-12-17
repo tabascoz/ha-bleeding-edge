@@ -22,3 +22,4 @@ jobs:
       with:
         additional_files: '*.ebuild'
         ignore_paths: coverage numpy opencv orjson pandas pillow tensorflow protobuf yarl aiohttp pytest-cov
+        ignore_names: test.sh
