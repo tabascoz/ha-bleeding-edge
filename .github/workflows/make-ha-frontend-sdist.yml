@@ -30,7 +30,7 @@ jobs:
         fi
 
     - name: Checkout frontend repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: home-assistant/frontend
         ref: ${{ steps.get-version.outputs.version }}
