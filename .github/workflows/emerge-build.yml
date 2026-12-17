@@ -59,6 +59,11 @@ jobs:
           done
           echo '--- repos.conf ---'
           for f in /etc/portage/repos.conf/*.conf; do [ -e "$f" ] && { echo "== $f"; cat "$f"; }; done
+          # pre-clean the known image-baked collision: gentoo's dev-python/atomicwrites
+          # and the overlay's atomicwrites-homeassistant fork share the same module path
+          emerge -C dev-python/atomicwrites 2>/dev/null || true
+          # safety net: tolerate baked-image collisions on forked module paths only
+          echo 'COLLISION_IGNORE="/usr/lib/python3.*/site-packages/atomicwrites*"' >> /etc/portage/make.conf
           # refresh gentoo master, bounded (image freshness is usually enough)
           timeout 900 emerge --sync || echo 'gentoo sync timed out/failed - proceeding with image state'
 
