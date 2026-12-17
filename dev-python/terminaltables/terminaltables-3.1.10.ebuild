@@ -10,8 +10,8 @@ inherit distutils-r1 pypi
 
 DESCRIPTION="Generate simple tables in terminals from a nested list of strings"
 HOMEPAGE="
-	https://github.com/certbot/certbot
-	https://pypi.org/project/acme/
+	https://github.com/matthewdeanmartin/terminaltables
+	https://pypi.org/project/terminaltables/
 "
 
 LICENSE="MIT"
