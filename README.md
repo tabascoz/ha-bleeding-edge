@@ -136,6 +136,14 @@ emerge --sync
 emerge -av app-misc/homeassistant-full
 ```
 
+> **Keyword note:** this overlay's packages are `~amd64` (testing) keyworded — a plain `emerge` will refuse masked keywords. Allow them first, per package:
+>
+> ```
+> echo "app-misc/homeassistant-full ~amd64" > /etc/portage/package.accept_keywords/ha-bleeding-edge
+> ```
+>
+> or overlay-wide: `echo "*/*::ha-bleeding-edge ~amd64" > /etc/portage/package.accept_keywords/ha-bleeding-edge`.
+
 Stay on the cutting edge — but test thoroughly! This overlay is inspired by and heavily based on the outstanding work in [onkelbeh/HomeAssistantRepository](https://github.com/onkelbeh/HomeAssistantRepository). Full credit to the original maintainers and all contributors.
 
 ## Extra-ebuilds
