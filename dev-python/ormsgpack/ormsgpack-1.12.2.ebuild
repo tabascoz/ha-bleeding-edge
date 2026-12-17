@@ -3,7 +3,7 @@
 
 EAPI=8
 DISTUTILS_USE_PEP517=maturin
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{10..15} )
 
 RUST_MIN_VER="1.83.0"
 CRATES="

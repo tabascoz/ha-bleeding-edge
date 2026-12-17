@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 
 DESCRIPTION="A client for OMIE - Spain and Portugal electricity market data"
 HOMEPAGE="https://github.com/luuuis/pyomie https://pypi.org/project/pyomie/"

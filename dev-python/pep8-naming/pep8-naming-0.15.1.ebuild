@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 PYPI_PN="pep8-naming"
 DISTUTILS_USE_PEP517=setuptools

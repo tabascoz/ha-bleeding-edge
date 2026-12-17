@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 DISTUTILS_USE_PEP517=setuptools
 # The sdist keeps the dashed spelling (aiohttp-jinja2-1.6.tar.gz) while the
 # wheel is aiohttp_jinja2-*. PYPI_NO_NORMALIZE keeps the dashed name verbatim;

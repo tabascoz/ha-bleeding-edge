@@ -8,7 +8,7 @@ DISTUTILS_USE_PEP517=setuptools
 PYPI_PN=${PN/-/.}
 PYPI_VERIFY_REPO=https://github.com/Rogdham/backports.zstd
 # this is a backport from py3.14, so don't add it
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 inherit distutils-r1 pypi
 

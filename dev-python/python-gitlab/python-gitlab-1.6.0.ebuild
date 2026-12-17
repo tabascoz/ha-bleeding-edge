@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYPI_PN="python-gitlab"
 PYPI_NO_NORMALIZE=1
 

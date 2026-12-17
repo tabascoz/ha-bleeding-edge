@@ -3,7 +3,7 @@
 
 EAPI=8
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit distutils-r1 pypi
 DESCRIPTION="A command-line tool to download all your iCloud photos"
 HOMEPAGE="https://github.com/icloud-photos-downloader/icloud_photos_downloader https://pypi.org/project/icloudpd/"

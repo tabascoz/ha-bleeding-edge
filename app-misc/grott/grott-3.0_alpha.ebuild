@@ -4,7 +4,7 @@
 EAPI=8
 
 # Grott is an application, so we use python-single-r1
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit git-r3 python-single-r1 systemd
 
 DESCRIPTION="Growatt inverter monitor / datalogger"

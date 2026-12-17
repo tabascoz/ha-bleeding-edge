@@ -4,7 +4,7 @@
 EAPI=8
 
 # predbat is a single application (not a library); use python-singleton-r1.
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit python-single-r1 systemd
 
 DESCRIPTION="Home battery prediction and charging automation for Home Assistant"

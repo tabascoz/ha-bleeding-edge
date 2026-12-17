@@ -2,7 +2,7 @@
 # Distributed under the terms of the Apache-2.0 license
 
 EAPI=8
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 # Upstream publishes sdist as "victron_ble-<ver>.tar.gz"
 # PYPI_PN="${PN//-/_}"
 DISTUTILS_USE_PEP517=setuptools

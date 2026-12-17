@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=flit
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit pypi distutils-r1
 
 DESCRIPTION="A library for comparing dictionaries, iterables, strings and other objects"

@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=setuptools
 # backport from py3.12
-PYTHON_COMPAT=( pypy3 pypy3_11 python3_{12..14} )
+PYTHON_COMPAT=( pypy3 pypy3_11 python3_{12..15} )
 
 inherit distutils-r1 pypi
 

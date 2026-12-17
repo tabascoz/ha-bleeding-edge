@@ -3,7 +3,7 @@
 
 EAPI=8
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit pypi distutils-r1
 
 DESCRIPTION="Python module to help parse and construct Tasmota MQTT messages."

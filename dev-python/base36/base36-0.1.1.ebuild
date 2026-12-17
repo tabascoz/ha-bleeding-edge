@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( pypy3_11 python3_{12..14} )
+PYTHON_COMPAT=( pypy3_11 python3_{12..15} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 pypi
 DESCRIPTION="Yet another implementation for the positional numeral system using 36 as the radix."

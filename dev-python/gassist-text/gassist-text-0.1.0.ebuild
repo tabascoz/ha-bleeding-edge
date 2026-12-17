@@ -5,7 +5,7 @@ EAPI=8
 
 MY_PN=${PN/-/_}
 MY_P=${MY_PN}-${PV}
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1
 

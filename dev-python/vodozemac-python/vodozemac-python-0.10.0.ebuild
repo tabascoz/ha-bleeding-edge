@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=maturin
 DISTUTILS_EXT=1
-PYTHON_COMPAT=( python3_{10..14} )
+PYTHON_COMPAT=( python3_{10..15} )
 
 CRATES="
 	aead@0.5.2

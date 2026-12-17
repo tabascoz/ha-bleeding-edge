@@ -5,7 +5,7 @@ EAPI=8
 
 DISTUTILS_USE_PEP517=uv-build
 # ha-mcp requires >=3.14,<3.15 (matches HA core-2026.7+ interpreter).
-PYTHON_COMPAT=( python3_14 )
+PYTHON_COMPAT=( python3_{14..15} )
 
 inherit distutils-r1 pypi
 

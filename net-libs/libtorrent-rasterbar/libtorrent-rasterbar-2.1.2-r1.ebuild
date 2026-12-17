@@ -19,7 +19,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 # only simulation/libsimulator (never built) has an old cmake_minimum_required
 CMAKE_QA_COMPAT_SKIP=1
 

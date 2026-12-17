@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 # PyPI publishes this release as 0.66b2; a Portage version may not carry a bare
 # "b" suffix, so the ebuild is named 0.66_beta2 and pypi.eclass maps _beta -> b

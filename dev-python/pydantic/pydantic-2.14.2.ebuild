@@ -8,7 +8,7 @@ DISTUTILS_USE_PEP517=hatchling
 # no provenance for pydantic-core:
 # https://github.com/pydantic/pydantic-core/issues/1842
 PYPI_VERIFY_REPO=https://github.com/pydantic/pydantic
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 
 PYDANTIC_CORE_PV=2.50.${PV##*.}
 RUST_MIN_VER="1.88.0"

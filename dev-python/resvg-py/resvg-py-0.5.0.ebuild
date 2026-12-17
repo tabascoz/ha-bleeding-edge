@@ -83,7 +83,7 @@ CRATES="
 
 
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 DISTUTILS_USE_PEP517=maturin
 PYPI_NO_NORMALIZE=1
 PYPI_PN="resvg_py"

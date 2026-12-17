@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12,13,14} )
+PYTHON_COMPAT=( python3_{12,13,14,15} )
 DISTUTILS_USE_PEP517=setuptools
 inherit distutils-r1 pypi
 DESCRIPTION="Python wrapper for the DoorBird LAN API v0.21"

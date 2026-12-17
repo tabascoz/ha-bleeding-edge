@@ -4,7 +4,7 @@
 EAPI=8
 
 DISTUTILS_USE_PEP517=hatchling
-PYTHON_COMPAT=( pypy3 python3_{12..14} )
+PYTHON_COMPAT=( pypy3 python3_{12..15} )
 
 inherit distutils-r1 optfeature pypi
 

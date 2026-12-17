@@ -53,7 +53,7 @@ CRATES="
 
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=setuptools
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
 
 inherit distutils-r1 pypi cargo

@@ -6,7 +6,7 @@ EAPI=8
 # This line must come before inherit distutils-r1
 DISTUTILS_USE_PEP517=setuptools
 
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 PYTHON_REQ_USE="threads(+)"
 
 inherit distutils-r1 pypi

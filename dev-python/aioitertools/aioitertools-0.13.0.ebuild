@@ -3,7 +3,7 @@
 
 EAPI=8
 DISTUTILS_USE_PEP517=flit
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit distutils-r1 pypi
 DESCRIPTION="itertools and builtins for AsyncIO and mixed iterables"
 HOMEPAGE="https://aioitertools.omnilib.dev https://pypi.org/project/aioitertools/"

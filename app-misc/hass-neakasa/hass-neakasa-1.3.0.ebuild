@@ -3,7 +3,7 @@
 
 EAPI=8
 
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{12..15} )
 inherit git-r3 python-single-r1 systemd
 
 DESCRIPTION="Neakasa Integration for Home Assistant"

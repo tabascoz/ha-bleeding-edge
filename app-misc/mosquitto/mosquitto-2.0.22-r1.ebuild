@@ -8,7 +8,7 @@
 # file when upstream grows the same fix, and take that revision instead.
 
 EAPI=8
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 
 inherit eapi9-ver python-any-r1 systemd toolchain-funcs
 

@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_EXT=1
 DISTUTILS_USE_PEP517=maturin
 # ha-mcp 9.2.0 pins ==0.0.18 and requires Python >=3.14,<3.15.
-PYTHON_COMPAT=( python3_14 )
+PYTHON_COMPAT=( python3_{14..15} )
 
 inherit distutils-r1 multiprocessing pypi
 

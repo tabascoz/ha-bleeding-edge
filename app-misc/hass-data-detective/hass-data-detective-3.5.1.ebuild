@@ -16,7 +16,7 @@ EAPI=8
 # the tree is pure Python: measured 2026-11-25 it builds and its own 16 tests
 # pass on python3.14 against the installed dev-python/pandas-3.1.1 and
 # dev-python/sqlalchemy-2.0.54.
-PYTHON_COMPAT=( python3_14 )
+PYTHON_COMPAT=( python3_{14..15} )
 DISTUTILS_USE_PEP517=setuptools
 PYPI_PN="HASS-data-detective"
 
