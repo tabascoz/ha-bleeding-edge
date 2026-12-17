@@ -1,0 +1,84 @@
+name: emerge-build
+
+# DISPATCH-ONLY deep verification: REAL package builds (compile + install) inside a
+# gentoo container — the layer emerge-deps.yml (dry resolution) cannot cover.
+# Pattern adapted from xavierforestier/HomeAssistantRepository build workflows
+# (homeassistant.yml / nodered.yml / esphome.yml), minus the README-badge reporting
+# jobs (auto-commit workflows declined — and the required-signatures ruleset would
+# reject unsigned bot commits anyway).
+#
+# IMAGE NOTE: uses ghcr.io/xavierforestier/gentoo-ci-ha-pytorch:main — a third-party
+# prebuilt image with the HA dependency tree installed. Building homeassistant-full
+# from a plain gentoo base would take hours. If that image ever disappears, this
+# workflow breaks (emerge-deps.yml is unaffected — it uses antonfischl1980/gentoo-ci).
+#
+# homeassistant-full builds with DEFAULT USE (+systemd, integrations off). The
+# minimal/normal/full USE-variant matrix is deliberately NOT done here — WORKFLOW.md
+# step 14.2 already does the real-world emerge verification on the note machine.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: emerge-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/xavierforestier/gentoo-ci-ha-pytorch:main
+      options: --privileged
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - app-misc/homeassistant-full
+          - app-misc/node-red
+          - dev-embedded/esphome-device-builder-frontend
+    env:
+      ACCEPT_KEYWORDS: "~amd64"
+      ACCEPT_LICENSE: "*"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup overlay repo
+        run: |
+          git config --global --add safe.directory '*' || true
+          mkdir -p /etc/portage/repos.conf
+          printf '[ha-bleeding-edge]\nlocation = %s\n' "$(pwd -P)" > /etc/portage/repos.conf/ha-bleeding-edge.conf
+          # neutralize any foreign repo confs the image may carry
+          for f in /etc/portage/repos.conf/*.conf; do
+            [ -e "$f" ] || continue
+            case "$f" in
+              *ha-bleeding-edge*|*gentoo*) ;;
+              *) rm -f "$f" && echo "removed foreign repo conf: $f" ;;
+            esac
+          done
+          echo '--- repos.conf ---'
+          for f in /etc/portage/repos.conf/*.conf; do [ -e "$f" ] && { echo "== $f"; cat "$f"; }; done
+          # refresh gentoo master, bounded (image freshness is usually enough)
+          timeout 900 emerge --sync || echo 'gentoo sync timed out/failed - proceeding with image state'
+
+      - name: Build ${{ matrix.target }}
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          set +e
+          emerge -q --jobs=16 \
+            --autounmask=y --autounmask-continue=y --autounmask-write=y \
+            --autounmask-license=y --autounmask-backtrack=y --autounmask-use=y \
+            --autounmask-keep-masks=n --autounmask-keep-keywords=n \
+            --verbose-conflicts --backtrack=100 --jobs-tmpdir-require-free-gb=0 \
+            "${TARGET}"
+          rc=$?
+          # always dump build logs (folded, tails) for diagnosis
+          for log in $(find /var/tmp/portage -name build.log 2>/dev/null | head -20); do
+            echo "::group::$log"
+            tail -60 "$log"
+            echo "::endgroup::"
+          done
+          echo "emerge exit code: ${rc}"
+          exit ${rc}
