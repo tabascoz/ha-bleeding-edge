@@ -25,24 +25,26 @@ HOMEPAGE="
 #   cargo vendor --versioned-dirs --manifest-path Cargo.toml /path/to/vendor
 #   tar -cf - -C /path/to vendor | xz -T0 -9 > pydantic-monty-0.0.18-vendor.tar.xz
 #
-# It is shipped in this overlay's files/ directory and the build runs with
-# [net] offline = true, so nothing is fetched during compilation.
+# It is shipped in the overlay asset repo (tabascoz/node_modules, fetched by
+# URL below) and the build runs with [net] offline = true, so nothing is
+# fetched during compilation.
 MONTY_RUFF_REV="6aaa91ac2b269df1414954ccd5134f0e6f5c6d30"
 VENDOR_P="${P}-vendor"
 RUFF_PV="ruff-${MONTY_RUFF_REV}"
 # This Portage does not fetch distfiles from ${FILESDIR} (it is only exported
-# as a build env var), so the two tarballs this package carries in its files/
-# directory are fetched by URL.  The URL is the published repository's own raw
-# form -- the same convention dev-embedded/esphome-device-builder-frontend
-# already uses for a tarball the overlay ships itself -- because a file:// path into
-# /var/db/repos/local only exists on the machine that built the vendor set: a
-# new system that resolves this atom from ha-bleeding-edge could read the
-# ebuild and never fetch the distfile.
-HA_RAW="https://raw.githubusercontent.com/tabascoz/ha-bleeding-edge/main/dev-python/${PN}/files"
+# as a build env var), so the two tarballs are fetched by URL.  They live in
+# the overlay asset repo (tabascoz/node_modules) -- the same convention
+# dev-embedded/esphome-device-builder-frontend uses -- moved out of this
+# overlay's files/ directory to keep the tree lean (49 MB per checkout; the
+# blobs remain in git history).  A file:// path into /var/db/repos/local only
+# exists on the machine that built the vendor set: a new system resolving
+# this atom from ha-bleeding-edge could read the ebuild and never fetch the
+# distfile.
+ASSET_RAW="https://raw.githubusercontent.com/tabascoz/node_modules/main/dev-python/${PN}"
 SRC_URI="
 	${SRC_URI}
-	${HA_RAW}/${VENDOR_P}.tar.xz
-	${HA_RAW}/${RUFF_PV}.tar.gz
+	${ASSET_RAW}/${VENDOR_P}.tar.xz
+	${ASSET_RAW}/${RUFF_PV}.tar.gz
 "
 
 LICENSE="MIT"
