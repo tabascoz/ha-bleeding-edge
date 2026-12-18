@@ -17,6 +17,14 @@ KEYWORDS="amd64 arm arm64 x86"
 IUSE="test"
 RESTRICT="!test? ( test )"
 
+# HA's fork replaces gentoo's atomicwrites and installs the SAME module path
+# (atomicwrites/), so the two can never coexist. The blocker lets portage
+# auto-remove the original on install instead of failing with "NOT merged due
+# to file collisions" (exactly what CI hit when the image had gentoo's
+# atomicwrites baked in; the workflow pre-clean stays as belt and braces).
+# Standard fork practice; zero effect on systems without the original.
+RDEPEND="!dev-python/atomicwrites"
+
 DOCS="README.rst"
 
 distutils_enable_tests pytest
