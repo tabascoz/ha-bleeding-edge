@@ -1,6 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <pkgmetadata>
-	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><longdescription lang="en">
+	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><maintainer type="person">
+		<email>lucascs@protonmail.com</email>
+		<name>Lucas C.S.</name>
+	</maintainer>
+	<longdescription lang="en">
 		jiter is a fast, iterable JSON parser written in Rust and exposed to
 		Python through pyo3.  Unlike the stdlib json module, it can parse a
 		document incrementally and offers configurable handling of floats
