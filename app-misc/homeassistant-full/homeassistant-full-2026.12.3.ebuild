@@ -1327,31 +1327,31 @@ RDEPEND="${RDEPEND}
 BDEPEND="${RDEPEND}
 	test? (
 		dev-python/astroid[${PYTHON_USEDEP}]
-		~dev-python/coverage-7.16.2[${PYTHON_USEDEP}]
-		~dev-python/freezegun-1.5.5[${PYTHON_USEDEP}]
-		~dev-python/license-expression-30.4.4[${PYTHON_USEDEP}]
-		~dev-python/mock-open-1.4.0[${PYTHON_USEDEP}]
-		~dev-python/mypy-1.20.2[${PYTHON_USEDEP}]
-		~dev-python/pipdeptree-2.34.0[${PYTHON_USEDEP}]
-		~dev-vcs/pre-commit-4.5.1
+		dev-python/coverage[${PYTHON_USEDEP}]
+		dev-python/freezegun[${PYTHON_USEDEP}]
+		dev-python/license-expression[${PYTHON_USEDEP}]
+		dev-python/mock-open[${PYTHON_USEDEP}]
+		dev-python/mypy[${PYTHON_USEDEP}]
+		dev-python/pipdeptree[${PYTHON_USEDEP}]
+		dev-vcs/pre-commit
 		dev-python/pydantic[${PYTHON_USEDEP}]
-		~dev-python/pylint-per-file-ignores-3.2.1[${PYTHON_USEDEP}]
-		~dev-python/pylint-4.1.3[${PYTHON_USEDEP}]
-		~dev-python/pytest-asyncio-1.5.0[${PYTHON_USEDEP}]
-		~dev-python/pytest-cov-7.1.0[${PYTHON_USEDEP}]
-		~dev-python/pytest-freezer-0.4.9[${PYTHON_USEDEP}]
-		~dev-python/pytest-github-actions-annotate-failures-0.4.2[${PYTHON_USEDEP}]
-		~dev-python/pytest-picked-0.5.1[${PYTHON_USEDEP}]
-		~dev-python/pytest-socket-0.8.1[${PYTHON_USEDEP}]
-		~dev-python/pytest-sugar-1.1.1[${PYTHON_USEDEP}]
-		~dev-python/pytest-timeout-2.5.0[${PYTHON_USEDEP}]
-		~dev-python/pytest-unordered-0.8.0[${PYTHON_USEDEP}]
-		~dev-python/pytest-xdist-3.8.0[${PYTHON_USEDEP}]
-		~dev-python/pytest-9.1.1[${PYTHON_USEDEP}]
-		~dev-python/requests-mock-1.12.1[${PYTHON_USEDEP}]
-		~dev-python/respx-0.23.1[${PYTHON_USEDEP}]
-		~dev-python/syrupy-6.1.1[${PYTHON_USEDEP}]
-		~dev-python/tqdm-4.70.1[${PYTHON_USEDEP}]
+		dev-python/pylint-per-file-ignores[${PYTHON_USEDEP}]
+		dev-python/pylint[${PYTHON_USEDEP}]
+		dev-python/pytest-asyncio[${PYTHON_USEDEP}]
+		dev-python/pytest-cov[${PYTHON_USEDEP}]
+		dev-python/pytest-freezer[${PYTHON_USEDEP}]
+		dev-python/pytest-github-actions-annotate-failures[${PYTHON_USEDEP}]
+		dev-python/pytest-picked[${PYTHON_USEDEP}]
+		dev-python/pytest-socket[${PYTHON_USEDEP}]
+		dev-python/pytest-sugar[${PYTHON_USEDEP}]
+		dev-python/pytest-timeout[${PYTHON_USEDEP}]
+		dev-python/pytest-unordered[${PYTHON_USEDEP}]
+		dev-python/pytest-xdist[${PYTHON_USEDEP}]
+		dev-python/pytest[${PYTHON_USEDEP}]
+		dev-python/requests-mock[${PYTHON_USEDEP}]
+		dev-python/respx[${PYTHON_USEDEP}]
+		dev-python/syrupy[${PYTHON_USEDEP}]
+		dev-python/tqdm[${PYTHON_USEDEP}]
 	)
 	dev-python/setuptools[${PYTHON_USEDEP}]
 	dev-python/mock[${PYTHON_USEDEP}]"
@@ -1365,8 +1365,9 @@ src_prepare() {
 			cp --no-preserve=mode --recursive "${WORKDIR}/core-${MY_PV}/tests" "${S}" || die "copying tests failed"
 			chmod u+x "${S}/tests/auth/providers/test_command_line_cmd.sh"
 		else
-			einfo "USE=test: the test dependencies are installed, but HA's tests tree is not"
-			einfo "fetched by this ebuild (PyPI sdist only), so the suite cannot be run from it."
+			einfo "USE=test: test dependencies are installed; the sdist ships only 22 top-level"
+			einfo "tests/*.py modules (no conftest.py, no tests/auth or tests/components), so"
+			einfo "HA's suite is not runnable from this tree. Use a core git checkout for that."
 		fi
 	fi
 	sed -E -i "s/regex==[^ ]*/regex/g" -i homeassistant/package_constraints.txt || die
