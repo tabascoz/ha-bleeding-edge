@@ -22,7 +22,7 @@ RDEPEND="
 BDEPEND="
 	test? (
 		dev-python/pytest[${PYTHON_USEDEP}]
-		dev-python/pytest-pytest-asyncio[${PYTHON_USEDEP}]
+		dev-python/pytest-asyncio[${PYTHON_USEDEP}]
 	)
 "
 distutils_enable_tests pytest
