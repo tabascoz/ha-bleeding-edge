@@ -109,6 +109,15 @@ aemet androidtv androidtv_remote apple_tv backup bluetooth bthome camera cast co
 
 Overlay is tested with Python 3.14 only. Should also work with 3.13.  
 
+### The `test` flag
+
+`USE=test` installs Home Assistant's development tooling (`pytest`, `mypy`, `syrupy`, `coverage`, …), so two things are worth knowing before you enable it:
+
+- **It does not run the test suite.** HA's source tarball ships its `tests/` tree without `conftest.py`, so pytest cannot collect it from an sdist — upstream runs the suite from a git checkout instead. The ebuild installs the tools and prints that fact at merge time rather than pretending to run tests it cannot run.
+- **`USE=test` needs only `::gentoo` and this overlay; running the suite needs `::guru`.** Upstream's `requirements_test.txt` asks for `pipdeptree` **4.x**, which is a Rust extension built with `meson-python` and the `nab` family — packaged in [`::guru`](https://github.com/gentoo/guru), not in `::gentoo` and not here. This overlay therefore carries `dev-python/pipdeptree-2.26.1`, the last pure-Python release. To work on HA the way upstream does, add `::guru` and use a git checkout of `core`.
+
+The `test?` dependencies are deliberately **unpinned**. A pinned dev dependency that this overlay does not carry makes the entire package unsatisfiable — portage then skips the version silently instead of failing — and upstream's dev pins move every release.
+
 ## Installation
 
 Add the overlay to your system:
