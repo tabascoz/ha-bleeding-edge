@@ -1323,7 +1323,20 @@ RDEPEND="${RDEPEND}
 	zwave_me? ( ~dev-python/url-normalize-3.1.0[${PYTHON_USEDEP}] ~dev-python/zwave-me-ws-0.4.3[${PYTHON_USEDEP}] )
 "
 
-# Build/test dependencies
+# Build/test dependencies.
+#
+# USE=test installs HA's development tooling; it does not run HA's test suite. The sdist's tests/
+# tree ships no conftest.py, so the suite cannot run from a source tarball and upstream CI runs it
+# from a git checkout instead. Upstream's requirements_test.txt pins are deliberately NOT
+# reproduced: a pinned dev dependency this overlay does not carry makes the whole package
+# unsatisfiable, and those pins drift every release (measured 2026-12-20, three of twenty-three
+# already pointed at versions that exist in neither ::gentoo nor here).
+#
+# One of them is worth spelling out: upstream asks pipdeptree 4.x, which is a Rust extension built
+# with meson-python plus the nab family. That chain is packaged in ::guru, not in ::gentoo nor in
+# this overlay, so this ebuild depends on the bare dev-python/pipdeptree and the overlay carries
+# 2.26.1, the last pure-Python release. To use HA's suite as upstream intends, add ::guru and work
+# from a git checkout of core.
 BDEPEND="${RDEPEND}
 	test? (
 		dev-python/astroid[${PYTHON_USEDEP}]
