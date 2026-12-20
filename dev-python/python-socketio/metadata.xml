@@ -1,12 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <pkgmetadata>
-	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><upstream>
-		<remote-id type="github">miguelgrinberg/python-socketio</remote-id>
-		<remote-id type="pypi">python-socketio</remote-id>
-	</upstream>
+	<maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><maintainer type="person">
+		<email>bakedsnake@vagrantz.xyz</email>
+		<name>bakedsnake</name>
+	</maintainer>
 	<use>
-		<flag name="asyncio-client">Upstream's asyncio-client PEP 508 extra (needs aiohttp); this ebuild takes no dependency on it</flag>
 		<flag name="client">Upstream's client PEP 508 extra (needs requests, websocket-client); this ebuild depends on both unconditionally</flag>
+		<flag name="asyncio-client">Upstream's asyncio-client PEP 508 extra (needs aiohttp); this ebuild takes no dependency on it</flag>
 		<flag name="test">Enable testing dependencies and test runners</flag>
 	</use>
+	<upstream>
+		<remote-id type="github">miguelgrinberg/python-socketio</remote-id> 
+		<remote-id type="pypi">python-socketio</remote-id> 
+	</upstream>
 </pkgmetadata>
