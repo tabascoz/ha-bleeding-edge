@@ -26,6 +26,10 @@ KEYWORDS="~amd64 ~arm64"
 IUSE="crt test"
 RESTRICT="!test? ( test )"
 
+# upstream's crt extra pins awscrt==0.38.0 exactly, but ::gentoo carries only 0.38.1
+# and newer, so an exact pin makes USE=crt unsatisfiable for every botocore in this
+# tree (measured 2026-12-20: =0.38.0 matches nothing in any repository). Keep the
+# version upstream named, as a floor.
 RDEPEND="
 	dev-python/certifi[${PYTHON_USEDEP}]
 	>=dev-python/jmespath-0.7.1[${PYTHON_USEDEP}]
@@ -36,7 +40,7 @@ RDEPEND="
 	<dev-python/urllib3-3.0.0[${PYTHON_USEDEP}]
 	dev-python/requests[${PYTHON_USEDEP}]
 	dev-python/six[${PYTHON_USEDEP}]
-	crt? ( =dev-python/awscrt-0.38.0[${PYTHON_USEDEP}] )
+	crt? ( >=dev-python/awscrt-0.38.0[${PYTHON_USEDEP}] )
 "
 BDEPEND="
 	test? (
