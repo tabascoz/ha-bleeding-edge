@@ -15,9 +15,11 @@ LICENSE="Apache-2.0"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
 
-# Generated protobuf classes; the runtime needs the protobuf Python library
+# Generated protobuf classes; the runtime needs the protobuf Python library. Gentoo's
+# name for it is dev-python/protobuf -- dev-python/protobuf-python is the name ::gentoo
+# dropped and no repository carries, so writing it here made the package uninstallable.
 RDEPEND="
-	>=dev-python/protobuf-python-7.34.0[${PYTHON_USEDEP}]
+	>=dev-python/protobuf-7.34.0[${PYTHON_USEDEP}]
 "
 DEPEND="${RDEPEND}
 	>=dev-python/setuptools-68.0[${PYTHON_USEDEP}]
