@@ -35,9 +35,7 @@
     <flag name="assist_pipeline">Enable the Assist voice assistant pipeline for speech processing</flag>
     <flag name="assist_satellite">Support for Assist satellite devices that extend voice assistant capabilities</flag>
     <flag name="conversation">Natural language conversation agent</flag>
-    <flag name="stt">Speech-to-text integration</flag>
     <flag name="tts">Text-to-speech integration</flag>
-    <flag name="wake_word">Wake word detection</flag>
     <flag name="wyoming">Wyoming voice satellite protocol for voice pipelines</flag>
     <flag name="google_assistant_sdk">Integrate with Google Assistant SDK for voice control</flag>
     <flag name="google_generative_ai_conversation">Add a conversation agent powered by Google Gemini AI</flag>
@@ -100,7 +98,6 @@
     <flag name="niko_home_control">Integrate Niko Home Control</flag>
     <flag name="homeworks">Integrate Lutron HomeWorks QS lighting</flag>
     <flag name="dynalite">Integrate Philips Dynalite lighting control</flag>
-    <flag name="konnected">Integrate Konnected alarm panels</flag>
     <flag name="bond">Control Bond ceiling fans and RF devices</flag>
     <flag name="inels">Integrate iNELS home automation</flag>
     <flag name="duotecno">Integrate Duotecno home automation</flag>
@@ -147,13 +144,11 @@
     <flag name="edimax">Control Edimax smart plugs</flag>
     <flag name="wiffi">Control STALL WIFFI devices</flag>
     <flag name="kulersky">Control Kuler Sky floor lamps</flag>
-    <flag name="avion">Control Avi-on Bluetooth dimmers</flag>
     <flag name="elgato">Control Elgato Key Light and Light Strip studio lighting</flag>
     <flag name="cync">Control GE Cync (C by GE) smart lights</flag>
     <flag name="avea">Control Elgato Avea Bluetooth smart bulbs</flag>
     <flag name="opple">Control Opple smart lights</flag>
     <flag name="zerproc">Control Zerproc BLE smart lights</flag>
-    <flag name="tikteck">Control Tikteck BLE smart bulbs</flag>
     <flag name="yeelightsunflower">Control Yeelight Sunflower smart bulbs</flag>
     <flag name="lw12wifi">Control LW-12 WiFi LED controllers</flag>
     <flag name="iglo">Control iGlo smart light bulbs</flag>
@@ -170,7 +165,6 @@
     <!-- Smart Switches and Outlets -->
     <flag name="vesync">Control VeSync smart home devices</flag>
     <flag name="refoss">Control Refoss smart plugs</flag>
-    <flag name="greenwave">Control Greenwave PowerNode smart plugs</flag>
     <flag name="crownstone">Control Crownstone BLE smart plugs</flag>
     <flag name="laundrify">Integrate laundrify smart plug</flag>
     <flag name="switchmate">Control Switchmate BLE smart switches</flag>
@@ -195,7 +189,6 @@
     <flag name="daikin">Integrate Daikin Altherma and AC units</flag>
     <flag name="ecobee">Control Ecobee smart thermostats</flag>
     <flag name="honeywell">Integrate Honeywell Total Connect Comfort climate systems</flag>
-    <flag name="honeywell_string_lights">Support Honeywell Evohome wired TRV controllers</flag>
     <flag name="evohome">Control Honeywell Evohome heating systems via TCC API</flag>
     <flag name="tado">Integrate Tado smart heating controls</flag>
     <flag name="nibe_heatpump">Control Nibe heat pumps and related devices</flag>
@@ -263,7 +256,6 @@
     <flag name="vallox">Integrate Vallox ventilation units</flag>
     <flag name="duco">Integrate Duco ventilation systems</flag>
     <flag name="prana">Integrate PRANA ventilation systems</flag>
-    <flag name="novy_cooker_hood">Control Novy cooker hood</flag>
     <flag name="eurotronic_cometblue">Control Eurotronic Comet Blue BLE TRVs</flag>
     <flag name="bosch_shc">Integrate Bosch Smart Home Controller</flag>
     <flag name="devolo_home_control">Integrate Devolo Home Control Z-Wave devices</flag>
@@ -271,7 +263,6 @@
     <!-- Energy and Solar -->
     <flag name="enphase_envoy">Read data from Enphase Envoy solar inverters</flag>
     <flag name="solaredge">Integrate SolarEdge solar monitoring systems</flag>
-    <flag name="solaredge_local">Use SolarEdge local API for faster data retrieval</flag>
     <flag name="fronius">Integrate Fronius solar inverters via JSON API</flag>
     <flag name="goodwe">Poll GoodWe solar inverters via local network</flag>
     <flag name="growatt_server">Read data from Growatt solar inverters via server</flag>
@@ -299,7 +290,6 @@
     <flag name="hypontech">Control Hypontech solar inverters</flag>
     <flag name="smart_meter_texas">Integrate Texas smart electric meters</flag>
     <flag name="powerwall">Integrate Tesla Powerwall</flag>
-    <flag name="octopus_energy">Integrate Octopus Energy UK</flag>
     <flag name="ovo_energy">Connect to OVO Energy UK</flag>
     <flag name="pvpc_hourly_pricing">Spanish hourly electricity prices (PVPC)</flag>
     <flag name="nordpool">Nordic electricity prices from Nord Pool</flag>
@@ -345,12 +335,10 @@
     <flag name="watttime">Integrate WattTime electricity carbon data</flag>
     <flag name="amberelectric">Integrate Amber Electric pricing (Australia)</flag>
     <flag name="srp_energy">Integrate SRP Energy data (Arizona)</flag>
-    <flag name="oru">Integrate ORU energy data (Oregon)</flag>
     <flag name="omie">Integrate OMIE electricity market data</flag>
     <flag name="ohmconnect">Integrate OhmConnect energy demand response</flag>
     <flag name="homevolt">Integrate Homevolt energy storage systems</flag>
     <flag name="sanix">Integrate Sanix energy monitoring</flag>
-    <flag name="Rehlko">Integrate Rehlko energy generators</flag>
     
 
     <!-- Battery and EV Charging -->
@@ -384,7 +372,6 @@
     <flag name="abode">Integrate Abode Security alarm systems</flag>
     <flag name="risco">Connect to Risco alarm systems via cloud</flag>
     <flag name="ezviz">Integrate EZVIZ security cameras and devices</flag>
-    <flag name="frigate">Add Frigate NVR for local object detection on cameras</flag>
     <flag name="reolink">Control Reolink IP cameras and NVRs</flag>
     <flag name="unifiprotect">Integrate Ubiquiti UniFi Protect cameras and sensors</flag>
     <flag name="envisalink">Integrate Envisalink alarm panels</flag>
@@ -482,9 +469,7 @@
     <flag name="russound_rnet">Control Russound RNET multi-room audio</flag>
     <flag name="onkyo">Control Onkyo AV receivers</flag>
     <flag name="mpd">Control Music Player Daemon</flag>
-    <flag name="vlc">Control VLC media player</flag>
     <flag name="vlc_telnet">Control VLC via Telnet interface</flag>
-    <flag name="clementine">Control Clementine music player</flag>
     <flag name="cmus">Control cmus console music player</flag>
     <flag name="pocketcasts">Integrate Pocket Casts podcast player</flag>
     <flag name="radio_browser">Integrate Radio Browser internet radio directory</flag>
@@ -503,7 +488,6 @@
     <flag name="hdmi_cec">Control devices via HDMI-CEC</flag>
     <flag name="blackbird">Control Monoprice Blackbird HDMI matrix switchers</flag>
     <flag name="madvr">Integrate madVR Envy video processor</flag>
-    <flag name="acer_projector">Control Acer projectors via serial port</flag>
     <flag name="jvc_projector">Control JVC projectors</flag>
     <flag name="pjlink">Control projectors via PJLink protocol</flag>
     <flag name="kaleidescape">Integrate Kaleidescape movie players</flag>
@@ -517,12 +501,10 @@
     <!-- Network and Presence -->
     <flag name="nmap_tracker">Detect presence via nmap network scanning</flag>
     <flag name="ping">Presence detection using ICMP ping</flag>
-    <flag name="bluetooth_le_tracker">Track Bluetooth Low Energy devices</flag>
     <flag name="unifi">Integrate Ubiquiti UniFi controllers and devices</flag>
     <flag name="unifi_direct">Detect devices connected to UniFi access points</flag>
     <flag name="unifi_access">Integrate UniFi Access door controllers</flag>
     <flag name="unifi_discovery">UniFi device discovery</flag>
-    <flag name="unifiled">Integrate Ubiquiti UniFi LED panels</flag>
     <flag name="asuswrt">Presence detection for AsusWrt routers</flag>
     <flag name="fritz">Presence detection for AVM Fritz!Box routers</flag>
     <flag name="fritzbox">Integrate Fritz!Box devices (switches, sensors)</flag>
@@ -594,7 +576,6 @@
     <flag name="azure_storage">Integrate Azure Blob Storage</flag>
     <flag name="backblaze_b2">Integrate Backblaze B2 cloud storage</flag>
     <flag name="digital_ocean">Access DigitalOcean droplet information</flag>
-    <flag name="linode">Access Linode server information</flag>
     <flag name="upcloud">Access UpCloud server information</flag>
     <flag name="route53">Keep AWS Route53 DNS records updated</flag>
     <flag name="dropbox">Integrate Dropbox cloud storage</flag>
@@ -621,7 +602,6 @@
     <flag name="twitter">Send notifications via Twitter</flag>
     <flag name="apprise">Send notifications via Apprise notification service</flag>
     <flag name="joaoapps_join">Send notifications to Join (Joaoapps) devices</flag>
-    <flag name="msteams">Send notifications to Microsoft Teams channels</flag>
     <flag name="html5">Send push notifications to Chrome/Firefox via VAPID</flag>
     <flag name="nfandroidtv">Send notifications to Android TV via Notifire app</flag>
     <flag name="prowl">Send notifications via Prowl (iOS)</flag>
@@ -635,7 +615,6 @@
     <flag name="sinch">Send SMS notifications via Sinch</flag>
     <flag name="message_bird">Send SMS notifications via MessageBird</flag>
     <flag name="cisco_webex_teams">Send notifications to Cisco Webex Teams</flag>
-    <flag name="gitter">Send notifications to Gitter chat rooms</flag>
     <flag name="xmpp">Send messages via XMPP/Jabber protocol</flag>
     <flag name="notify_events">Send notifications via Notify.Events service</flag>
     <flag name="free_mobile">Send SMS notifications via Free Mobile (France)</flag>
@@ -648,9 +627,6 @@
     <flag name="splunk">Log all state changes to Splunk</flag>
     <flag name="sql">Use SQL databases via SQLAlchemy</flag>
     <flag name="recorder">Store state history in a database (SQLite/MySQL/PostgreSQL)</flag>
-    <flag name="mariadb">Use MariaDB connector for recorder</flag>
-    <flag name="mysql">Use MySQL connector for recorder</flag>
-    <flag name="postgresql">Use PostgreSQL connector for recorder</flag>
     <flag name="apache_kafka">Send state changes to Apache Kafka topic</flag>
     <flag name="thingspeak">Send sensor data to ThingSpeak IoT analytics</flag>
     <flag name="zabbix">Integrate with Zabbix monitoring system</flag>
@@ -737,7 +713,6 @@
     <flag name="luftdaten">Air quality data from sensor.community (Luftdaten)</flag>
     <flag name="opensensemap">Air quality from openSenseMap.org</flag>
     <flag name="gios">Polish air quality from GIOŚ</flag>
-    <flag name="ampio">Air quality from Ampio.pl sensors</flag>
     <flag name="arve">Air quality from Arve devices</flag>
     <flag name="awair">Integrate Awair air quality monitors</flag>
     <flag name="foobot">Integrate Foobot air quality monitors</flag>
@@ -760,7 +735,6 @@
     <flag name="husqvarna_automower_ble">Control Husqvarna Automower via Bluetooth</flag>
     <flag name="rachio">Control Rachio smart sprinkler controllers</flag>
     <flag name="rainbird">Integrate Rain Bird irrigation controllers</flag>
-    <flag name="raincloud">Control Melnor RainCloud irrigation systems</flag>
     <flag name="fyta">Integrate FYTA smart plant sensors</flag>
     <flag name="letpot">Integrate LetPot smart plant pots</flag>
     <flag name="vegehub">Integrate VegeHub garden sensors</flag>
@@ -768,19 +742,16 @@
     <flag name="escea">Control Escea fireplaces</flag>
     <flag name="palazzetti">Control Palazzetti pellet stoves</flag>
     <flag name="intellifire">Control IntelliFire fireplaces</flag>
-    <flag name="flink">Integrate Flink water monitoring</flag>
     <flag name="fluss">Integrate Fluss water monitoring</flag>
     <flag name="watergate">Integrate Watergate LeakStop valve</flag>
 
     <!-- Pool and Spa -->
     <flag name="iaqualink">Control pool/spa via iAqualink</flag>
     <flag name="aquacell">Monitor AquaCell pool chemistry devices</flag>
-    <flag name="flipr">Monitor pools with Flipr smart devices</flag>
     <flag name="poolsense">Monitor PoolSense chemical sensors</flag>
     <flag name="pooldose">Integrate with PoolDose pool management</flag>
     <flag name="balboa">Control Balboa spa systems</flag>
     <flag name="screenlogic">Control Pentair IntelliTouch/EasyTouch pool systems</flag>
-    <flag name="scsgate">Control SCSGate pool devices</flag>
     <flag name="aqualogic">Control Hayward/Goldline AquaLogic pool controllers</flag>
     <flag name="ondilo_ico">Monitor pool water with Ondilo ICO sensor</flag>
     <flag name="tolo">Control TOLO Sauna and steam bath systems</flag>
@@ -815,7 +786,6 @@
 
     <!-- Health, Fitness and Tracking -->
     <flag name="fitbit">Import data from Fitbit devices</flag>
-    <flag name="garmin_connect">Import data from Garmin Connect</flag>
     <flag name="withings">Integrate Withings health devices and API</flag>
     <flag name="sleepiq">View sleep data from SleepNumber beds</flag>
     <flag name="habitica">Gamify tasks via Habitica RPG</flag>
@@ -825,7 +795,6 @@
     <flag name="tile">Track items with Tile Bluetooth trackers</flag>
     <flag name="icloud">Track iOS device locations via iCloud</flag>
     <flag name="owntracks">Track location and send to Home Assistant</flag>
-    <flag name="life360">Detect presence using Life360</flag>
     <flag name="oralb">Integrate Oral-B BLE toothbrush data</flag>
     <flag name="eufylife_ble">Integrate Eufy Life BLE smart scales</flag>
     <flag name="surepetcare">Integrate Sure Petcare pet doors and feeders</flag>
@@ -855,7 +824,6 @@
     <flag name="imap">Monitor email via IMAP protocol</flag>
     <flag name="github">Integrate GitHub repository data</flag>
     <flag name="gitlab_ci">Monitor GitLab CI pipeline status</flag>
-    <flag name="travisci">Monitor Travis CI build status</flag>
     <flag name="mealie">Integrate Mealie recipe manager</flag>
     <flag name="immich">Integrate Immich photo management</flag>
 
@@ -912,7 +880,6 @@
     <flag name="qingping">Integrate Qingping BLE devices</flag>
     <flag name="moat">Integrate Moat BLE devices</flag>
     <flag name="bluemaestro">Integrate BlueMaestro sensors</flag>
-    <flag name="beewi_smartclim">Integrate BeeWi SmartClim BLE sensors</flag>
     <flag name="aranet">Integrate Aranet BLE environmental sensors</flag>
     <flag name="sensirion_ble">Integrate Sensirion BLE environmental sensors</flag>
     <flag name="ld2410_ble">Integrate HLK-LD2410 BLE presence sensors</flag>
@@ -933,7 +900,6 @@
     <flag name="wirelesstag">Integrate Wireless Sensor Tags</flag>
     <flag name="sensoterra">Integrate Sensoterra soil moisture sensors</flag>
     <flag name="point">Integrate Minut Point home sensors</flag>
-    <flag name="barcode">Barcode scanning integration</flag>
     <flag name="qrcode">QR code recognition integration</flag>
     <flag name="seven_segments">Seven-segment display OCR</flag>
     <flag name="color_extractor">Extract dominant color from images</flag>
@@ -998,7 +964,6 @@
     <flag name="alpha_vantage">Integrate stock market data from Alpha Vantage</flag>
     <flag name="fixer">Integrate Fixer.io currency exchange rates</flag>
     <flag name="openexchangerates">Integrate Open Exchange Rates</flag>
-    <flag name="etherscan">Integrate Ethereum blockchain data via Etherscan</flag>
 
     <!-- Shopping, Delivery and Waste -->
     <flag name="seventeentrack">Track packages via 17Track.net</flag>
@@ -1014,8 +979,6 @@
 
     <!-- Transport and Vehicles -->
     <flag name="subaru">Integrate Subaru vehicles via MySubaru</flag>
-    <flag name="bmw_connected_drive">Integrate BMW vehicles via Connected Drive</flag>
-    <flag name="volvooncall">Integrate Volvo vehicles via Volvo On Call</flag>
     <flag name="volvo">Integrate Volvo Cars</flag>
     <flag name="starline">Integrate StarLine vehicle security (Russia)</flag>
     <flag name="fleetgo">Integrate FleetGO vehicle trackers</flag>
@@ -1098,7 +1061,6 @@
     <flag name="switcher_kis">Integrate Switcher smart water heaters (Israel)</flag>
     <flag name="tami4">Integrate Tami4 water dispensers (Israel)</flag>
     <flag name="goalzero">Integrate Goal Zero Yeti portable power stations</flag>
-    <flag name="aten_pe">Integrate ATEN PE networked PDU</flag>
     <flag name="netio">Integrate NETIO smart power sockets</flag>
     <flag name="fully_kiosk">Integrate Fully Kiosk Browser for tablet control</flag>
     <flag name="kiosker">Integrate Kiosker kiosk mode</flag>
@@ -1110,7 +1072,6 @@
     <flag name="justnimbus">Integrate JustNimbus water treatment</flag>
     <flag name="temper">Integrate TEMPer USB thermometers</flag>
     <flag name="versasense">Integrate VersaSense IoT gateways</flag>
-    <flag name="ioris">Integrate Ioris home automation</flag>
     <flag name="myneomitis">Integrate MyNeomitis smart control devices </flag>
     <flag name="autoskope">Integrate Autoskope vehicle tracking devices</flag>
     <flag name="zinvolt">Integrate Zinvolt battery</flag>
@@ -1160,12 +1121,9 @@
     <flag name="shodan">Integrate Shodan internet-connected device search</flag>
     <flag name="mutesync">Integrate MuteSync meeting mute indicator</flag>
     <flag name="fireservicerota">Integrate FireServiceRota duty scheduling</flag>
-    <flag name="habtica">Gamify tasks via Habitica RPG</flag>
 
     <!-- Additional Integrations -->
     <flag name="adguard">Integrate AdGuard Home DNS ad blocker</flag>
-    <flag name="pigpio">Integrate Raspberry Pi GPIO via pigpio</flag>
-    <flag name="permobil">Integrate Permobil wheelchair data</flag>
     <flag name="ripple">Integrate Ripple Energy community energy (UK)</flag>
     <flag name="rituals_perfume_genie">Integrate Rituals Perfume Genie diffuser</flag>
 
@@ -1303,7 +1261,6 @@
     <flag name="zonneplan">Support the zonneplan integration; requires pyzonneplan</flag>
 
     <!-- documented by tmp/flagdesc.py -->
-    <flag name="zestimate">Pull the dependencies the zestimate integration of Home Assistant needs</flag>
 
     <flag name="bambu_lab">Support the bambu_lab integration; requires aiobambulab</flag>
     <flag name="busybar">Support the busybar integration; requires busylib</flag>
