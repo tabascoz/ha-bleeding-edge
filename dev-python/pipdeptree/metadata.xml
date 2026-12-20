@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>tabascoz@gmail.com</email>
+		<name>Fernando Cunha</name>
+	</maintainer>
+	<longdescription lang="en">
+		The last release of pipdeptree that builds from pure Python. pipdeptree 4.x is a
+		Rust extension built with meson-python and needs the nab family, which ::guru
+		packages and ::gentoo does not; this overlay therefore carries 2.26.1 so that
+		app-misc/homeassistant-full USE=test resolves without ::guru.
+	</longdescription>
+	<upstream>
+		<remote-id type="pypi">pipdeptree</remote-id>
+		<remote-id type="github">tox-dev/pipdeptree</remote-id>
+	</upstream>
+</pkgmetadata>
