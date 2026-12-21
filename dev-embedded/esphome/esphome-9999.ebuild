@@ -63,7 +63,7 @@ RDEPEND="$(python_gen_cond_dep '
     dev-python/aioesphomeapi[${PYTHON_USEDEP}]
     ~dev-python/aiohappyeyeballs-2.7.1[${PYTHON_USEDEP}]
     dev-python/zeroconf[${PYTHON_USEDEP}]
-    ~dev-python/puremagic-2.2.0[${PYTHON_USEDEP}]
+    >=dev-python/puremagic-2.2.0[${PYTHON_USEDEP}]
     ~dev-python/ruamel-yaml-0.19.1[${PYTHON_USEDEP}]
     ~dev-python/ruamel-yaml-clib-0.2.15[${PYTHON_USEDEP}]    
     ~dev-embedded/esphome-glyphsets-0.2.0[${PYTHON_USEDEP}]
