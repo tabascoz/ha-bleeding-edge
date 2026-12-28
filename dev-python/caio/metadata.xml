@@ -1,7 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
 <pkgmetadata>
-  <maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><upstream>
+  <maintainer type="project"><email>tabascoz@gmail.com</email><name>Fernando Cunha</name></maintainer><maintainer type="person" proxied="yes">
+        <email>web@inode64.com</email>
+        <name>Fco. Javier Félix</name>
+    </maintainer>
+  <upstream>
     <remote-id type="github">mosquito/caio</remote-id>
     <remote-id type="pypi">caio</remote-id>
   </upstream>
