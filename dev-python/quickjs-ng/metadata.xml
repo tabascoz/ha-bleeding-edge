@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>tabascoz@gmail.com</email>
+		<name>Fernando Cunha</name>
+	</maintainer>
+	<longdescription lang="en">
+		Thin Python wrapper around the quickjs-ng JavaScript engine. The
+		sdist vendors the quickjs-ng C sources; the module imports as
+		quickjs. Pinned to the exact version app-misc/ha-mcp's Home
+		Assistant component checks for at runtime (card_runtime.py).
+	</longdescription>
+	<upstream>
+		<remote-id type="github">genotrance/quickjs-ng</remote-id>
+		<remote-id type="pypi">quickjs-ng</remote-id>
+	</upstream>
+</pkgmetadata>
