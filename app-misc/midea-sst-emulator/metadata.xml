@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="project">
+		<email>tabascoz@gmail.com</email>
+		<name>Fernando Cunha</name>
+	</maintainer>
+	<longdescription lang="en">
+		midea-sst-emulator is a local emulator for the Midea SST cloud
+		phone-home protocol. It keeps Midea AC dongles (SK105 / RTL8720CF)
+		connected when module.appsmb.com is unreachable — no internet required.
+
+		The emulator listens on TCP port 443, receives the device's SST hello
+		request, and replays a previously captured cloud type-1 response. The
+		response is nonce-independent: one capture per device works forever.
+
+		On first connection per device (hybrid mode), the emulator relays to
+		the real Midea cloud and captures the response automatically.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">tabascoz/midea-sst-emulator</remote-id>
+	</upstream>
+	<use>
+		<flag name="systemd">Install and enable the systemd service unit</flag>
+	</use>
+</pkgmetadata>

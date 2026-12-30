@@ -1,0 +1,26 @@
+[Unit]
+Description=Midea SST Cloud Emulator (phone-home replay)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/var/lib/midea-sst-emulator
+Environment=MIDEA_RELAY_PORT=443
+Environment=MIDEA_RELAY_UPSTREAM_HOSTS=75.2.77.198,99.83.179.178
+Environment=MIDEA_RELAY_UPSTREAM_PORT=443
+Environment=MIDEA_CAPTURE_DIR=/var/lib/midea-sst-emulator/captures
+ExecStart=/usr/bin/python3 /usr/share/midea-sst-emulator/sst_emulator.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Capability for binding port 443 without full root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE CAP_DAC_OVERRIDE
+
+[Install]
+WantedBy=multi-user.target
